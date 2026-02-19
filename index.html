@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>אתגר הטכנולוגיה והבינה המלאכותית</title>
+<meta name="description" content="שאלון טכנולוגיה ובינה מלאכותית לקראת מפגש תוכנית יואב">
+<meta property="og:title" content="אתגר הטכנולוגיה והבינה המלאכותית">
+<meta property="og:description" content="שאלון טכנולוגיה ובינה מלאכותית לקראת מפגש תוכנית יואב">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="אתגר הטכנולוגיה והבינה המלאכותית">
+<meta name="twitter:description" content="שאלון טכנולוגיה ובינה מלאכותית לקראת מפגש תוכנית יואב">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='bg' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%230f1029'/%3E%3Cstop offset='100%25' stop-color='%2306060e'/%3E%3C/radialGradient%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300e5ff'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23bg)'/%3E%3Crect x='1' y='1' width='62' height='62' rx='13' fill='none' stroke='%238b5cf633' stroke-width='1.5'/%3E%3Cpath d='M32 14c-8.8 0-16 6.3-16 14.2 0 4.5 2.5 8.5 6.4 11.2-.2 2.2-1 4.2-2.4 5.8 3.2-.4 6-1.8 8-3.8.6.1 1.3.1 2 .2V41c-7.2-.5-12.8-5-12.8-10.8C17.2 24.5 23.8 20 32 20s14.8 4.5 14.8 10.2c0 5.8-5.6 10.3-12.8 10.8v.6c.7 0 1.4-.1 2-.2 2 2 4.8 3.4 8 3.8-1.4-1.6-2.2-3.6-2.4-5.8C45.5 36.7 48 32.7 48 28.2 48 20.3 40.8 14 32 14z' fill='url(%23g)'/%3E%3Ccircle cx='25' cy='29' r='2.2' fill='%2300e5ff'/%3E%3Ccircle cx='32' cy='29' r='2.2' fill='%2300e5ff'/%3E%3Ccircle cx='39' cy='29' r='2.2' fill='%238b5cf6'/%3E%3Ctext x='32' y='58' text-anchor='middle' font-size='9' font-family='sans-serif' font-weight='700' fill='%2300e5ff' opacity='0.6'%3EAI%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+
+:root {
+  --void: #06060e;
+  --deep: #0a0a1a;
+  --surface: #0f1029;
+  --surface-light: #161840;
+  --synapse: #00e5ff;
+  --synapse-dim: #00e5ff33;
+  --synapse-glow: #00e5ff66;
+  --violet: #8b5cf6;
+  --violet-dim: #8b5cf633;
+  --violet-glow: #8b5cf666;
+  --success: #22c55e;
+  --success-dim: #22c55e22;
+  --error: #ef4444;
+  --error-dim: #ef444422;
+  --warning: #f59e0b;
+  --text: #e8eaed;
+  --text-dim: #9ca3af;
+  --text-muted: #4b5563;
+  --glass: rgba(15, 16, 41, 0.7);
+  --glass-border: rgba(139, 92, 246, 0.15);
+  --glass-border-hover: rgba(0, 229, 255, 0.3);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+}
+
+html { height: 100%; }
+
+body {
+  font-family: 'Rubik', sans-serif;
+  background: var(--void);
+  color: var(--text);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  touch-action: manipulation;
+}
+
+/* ═══ NEURAL BACKGROUND ═══ */
+#neural-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 80%, #8b5cf611 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, #00e5ff08 0%, transparent 60%),
+    radial-gradient(ellipse 100% 100% at 50% 50%, #0a0a1a 0%, #06060e 100%);
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.particle--synapse {
+  width: 3px; height: 3px;
+  background: var(--synapse);
+  box-shadow: 0 0 6px var(--synapse), 0 0 20px var(--synapse-dim);
+  animation: float-up var(--dur, 12s) var(--delay, 0s) linear infinite;
+  opacity: 0;
+}
+
+.particle--violet {
+  width: 2px; height: 2px;
+  background: var(--violet);
+  box-shadow: 0 0 8px var(--violet), 0 0 24px var(--violet-dim);
+  animation: float-up var(--dur, 16s) var(--delay, 0s) linear infinite;
+  opacity: 0;
+}
+
+.particle--large {
+  width: 4px; height: 4px;
+  background: var(--synapse);
+  box-shadow: 0 0 12px var(--synapse), 0 0 40px var(--synapse-glow);
+  animation: float-up-drift var(--dur, 20s) var(--delay, 0s) linear infinite;
+  opacity: 0;
+}
+
+@keyframes float-up {
+  0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+  5% { opacity: 0.8; }
+  90% { opacity: 0.6; }
+  100% { transform: translateY(-10vh) translateX(var(--drift, 30px)); opacity: 0; }
+}
+
+@keyframes float-up-drift {
+  0% { transform: translateY(100vh) translateX(0) scale(1); opacity: 0; }
+  5% { opacity: 1; }
+  50% { transform: translateY(50vh) translateX(var(--drift, 50px)) scale(1.5); opacity: 0.8; }
+  90% { opacity: 0.3; }
+  100% { transform: translateY(-10vh) translateX(calc(var(--drift, 50px) * -1)) scale(0.5); opacity: 0; }
+}
+
+/* Neural grid lines */
+#neural-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(139,92,246,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139,92,246,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 20%, transparent 70%);
+}
+
+/* ═══ LAYOUT ═══ */
+#app {
+  position: relative;
+  z-index: 1;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 540px;
+  animation: screen-enter 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.screen.active { display: block; }
+
+@keyframes screen-enter {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ═══ GLASS CARD ═══ */
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ═══ WELCOME SCREEN ═══ */
+.welcome-content {
+  text-align: center;
+  padding: 48px 32px;
+}
+
+.welcome-icon {
+  font-size: 72px;
+  line-height: 1;
+  margin-bottom: 8px;
+  display: block;
+  animation: icon-pulse 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 30px var(--synapse-dim));
+}
+
+@keyframes icon-pulse {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.06) translateY(-4px); }
+}
+
+.welcome-badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--synapse);
+  background: var(--synapse-dim);
+  border: 1px solid rgba(0,229,255,0.2);
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 24px;
+  direction: ltr;
+}
+
+.welcome-title {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, var(--text) 0%, var(--synapse) 50%, var(--violet) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 6s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.welcome-desc {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text-dim);
+  margin-bottom: 28px;
+  max-width: 380px;
+  margin-inline: auto;
+}
+
+.name-input-wrap {
+  margin-bottom: 28px;
+  max-width: 320px;
+  margin-inline: auto;
+}
+
+.name-input-wrap label {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  margin-bottom: 10px;
+  font-weight: 500;
+}
+
+.name-input {
+  width: 100%;
+  padding: 14px 18px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 1.05rem;
+  color: var(--text);
+  background: rgba(139, 92, 246, 0.06);
+  border: 1.5px solid var(--glass-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  text-align: center;
+  direction: rtl;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.name-input::placeholder {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.name-input:focus {
+  border-color: var(--synapse);
+  box-shadow: 0 0 20px var(--synapse-dim), 0 0 40px rgba(0,229,255,0.08);
+  background: rgba(139, 92, 246, 0.1);
+}
+
+.name-error {
+  color: var(--error);
+  font-size: 0.8rem;
+  margin-top: 8px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.name-error.show {
+  opacity: 1;
+}
+
+.welcome-features {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+
+.feature-chip {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--text-dim);
+  background: rgba(139,92,246,0.08);
+  border: 1px solid rgba(139,92,246,0.12);
+  padding: 6px 14px;
+  border-radius: 100px;
+  direction: ltr;
+}
+
+/* ═══ BUTTONS ═══ */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: 'Rubik', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--void);
+  background: linear-gradient(135deg, var(--synapse) 0%, #06b6d4 100%);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 16px 48px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 30px var(--synapse-dim), 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, transparent 0%, rgba(255,255,255,0.15) 50%, transparent 100%);
+  transform: translateX(-100%);
+  transition: transform 0.5s;
+}
+
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 40px var(--synapse-glow), 0 8px 30px rgba(0,0,0,0.4); }
+.btn-primary:hover::before { transform: translateX(100%); }
+.btn-primary:active { transform: translateY(0) scale(0.98); }
+
+.btn-secondary {
+  font-family: 'Rubik', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--text);
+  background: rgba(139,92,246,0.1);
+  border: 1px solid rgba(139,92,246,0.25);
+  border-radius: var(--radius-sm);
+  padding: 14px 32px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+  background: rgba(139,92,246,0.18);
+  border-color: rgba(139,92,246,0.4);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active { transform: translateY(0) scale(0.98); }
+
+/* ═══ GAME SCREEN ═══ */
+.game-header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.game-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.question-counter {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  color: var(--text-dim);
+  direction: ltr;
+  text-align: right;
+}
+
+.question-counter span { color: var(--synapse); font-weight: 600; }
+
+.difficulty-badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 100px;
+  transition: all 0.3s;
+}
+
+.difficulty-1 { color: var(--success); background: var(--success-dim); border: 1px solid rgba(34,197,94,0.3); }
+.difficulty-2 { color: var(--warning); background: rgba(245,158,11,0.12); border: 1px solid rgba(245,158,11,0.3); }
+.difficulty-3 { color: #f97316; background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.3); }
+.difficulty-4 { color: var(--error); background: var(--error-dim); border: 1px solid rgba(239,68,68,0.3); }
+
+.progress-track {
+  height: 4px;
+  background: rgba(139,92,246,0.1);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--violet) 0%, var(--synapse) 100%);
+  border-radius: 100px;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 10px var(--synapse-dim);
+}
+
+.game-body {
+  padding: 28px 24px;
+}
+
+.question-text {
+  font-size: 1.2rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-bottom: 24px;
+  min-height: 60px;
+}
+
+.question-text bdi {
+  unicode-bidi: isolate;
+  direction: ltr;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--synapse);
+  font-size: 0.95em;
+}
+
+.options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: right;
+  font-family: 'Rubik', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text);
+  background: rgba(139,92,246,0.05);
+  border: 1px solid rgba(139,92,246,0.15);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.option-btn bdi {
+  unicode-bidi: isolate;
+  direction: ltr;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--synapse);
+  font-size: 0.92em;
+}
+
+.option-letter {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--violet);
+  background: var(--violet-dim);
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.option-btn:hover:not(:disabled) {
+  background: rgba(139,92,246,0.1);
+  border-color: var(--glass-border-hover);
+  transform: translateX(-4px);
+}
+
+.option-btn:hover:not(:disabled) .option-letter {
+  background: rgba(139,92,246,0.25);
+  color: var(--synapse);
+}
+
+.option-btn:active:not(:disabled) { transform: translateX(-2px) scale(0.99); }
+
+.option-btn:disabled { cursor: default; pointer-events: none; }
+
+/* Answer states */
+.option-btn.correct {
+  background: rgba(34,197,94,0.12);
+  border-color: rgba(34,197,94,0.5);
+  color: var(--success);
+}
+
+.option-btn.correct .option-letter {
+  background: var(--success);
+  color: var(--void);
+}
+
+.option-btn.wrong {
+  background: rgba(239,68,68,0.12);
+  border-color: rgba(239,68,68,0.5);
+  color: var(--error);
+  animation: shake 0.5s ease-in-out;
+}
+
+.option-btn.wrong .option-letter {
+  background: var(--error);
+  color: white;
+}
+
+.option-btn.dimmed {
+  opacity: 0.35;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(8px); }
+  40% { transform: translateX(-8px); }
+  60% { transform: translateX(6px); }
+  80% { transform: translateX(-4px); }
+}
+
+/* Explanation */
+.explanation {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: rgba(0,229,255,0.05);
+  border: 1px solid rgba(0,229,255,0.12);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+  animation: fade-in 0.3s ease;
+  display: none;
+}
+
+.explanation.visible { display: block; }
+
+.explanation bdi {
+  unicode-bidi: isolate;
+  direction: ltr;
+  font-family: 'IBM Plex Mono', monospace;
+  color: var(--synapse);
+  font-size: 0.92em;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Feedback flash */
+.feedback-flash {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.8);
+  font-size: 1.8rem;
+  font-weight: 800;
+  padding: 12px 32px;
+  border-radius: var(--radius);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 100;
+}
+
+.feedback-flash.show {
+  animation: flash-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.feedback-flash.correct-flash {
+  color: var(--success);
+  background: rgba(34,197,94,0.15);
+  border: 1px solid rgba(34,197,94,0.3);
+  backdrop-filter: blur(12px);
+  text-shadow: 0 0 20px rgba(34,197,94,0.5);
+}
+
+.feedback-flash.wrong-flash {
+  color: var(--error);
+  background: rgba(239,68,68,0.15);
+  border: 1px solid rgba(239,68,68,0.3);
+  backdrop-filter: blur(12px);
+  text-shadow: 0 0 20px rgba(239,68,68,0.5);
+}
+
+@keyframes flash-in {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
+  40% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.1) translateY(-20px); }
+}
+
+/* Confetti */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 99;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  top: 50%;
+  left: 50%;
+  border-radius: 2px;
+  animation: confetti-burst 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes confetti-burst {
+  0% { transform: translate(-50%, -50%) scale(0); opacity: 1; }
+  100% { transform: translate(var(--cx), var(--cy)) rotate(var(--rot)) scale(0.5); opacity: 0; }
+}
+
+/* ═══ RESULT SCREEN ═══ */
+.result-content {
+  text-align: center;
+  padding: 40px 28px;
+}
+
+.result-emoji {
+  font-size: 80px;
+  line-height: 1;
+  margin-bottom: 16px;
+  display: block;
+  animation: result-bounce 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes result-bounce {
+  0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+  60% { transform: scale(1.15) rotate(3deg); }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.result-score-wrap {
+  margin-bottom: 8px;
+}
+
+.result-score {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 5rem;
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--synapse) 0%, var(--violet) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 30px var(--synapse-dim));
+}
+
+.result-score-label {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 20px;
+}
+
+.result-title {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+
+.result-desc {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-dim);
+  margin-bottom: 32px;
+  max-width: 360px;
+  margin-inline: auto;
+}
+
+.result-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  background: rgba(139,92,246,0.06);
+  border: 1px solid rgba(139,92,246,0.1);
+  border-radius: var(--radius-sm);
+  padding: 16px 8px;
+}
+
+.stat-value {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--synapse);
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.result-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--success);
+  background: rgba(34,197,94,0.12);
+  border: 1px solid rgba(34,197,94,0.3);
+  backdrop-filter: blur(12px);
+  padding: 10px 24px;
+  border-radius: 100px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 200;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ═══ SCREEN TRANSITIONS ═══ */
+.screen-exit {
+  animation: screen-exit 0.4s cubic-bezier(0.55, 0, 1, 0.45) forwards;
+}
+
+@keyframes screen-exit {
+  to { opacity: 0; transform: translateY(-16px) scale(0.97); }
+}
+
+/* Question slide */
+.question-entering {
+  animation: question-slide-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes question-slide-in {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+/* ═══ RESPONSIVE ═══ */
+@media (max-width: 600px) {
+  #app { padding: 12px; }
+  .welcome-content { padding: 36px 20px; }
+  .welcome-title { font-size: 1.6rem; }
+  .welcome-icon { font-size: 56px; }
+  .game-body { padding: 20px 16px; }
+  .question-text { font-size: 1.05rem; }
+  .option-btn { padding: 12px 14px; font-size: 0.95rem; }
+  .result-content { padding: 32px 20px; }
+  .result-score { font-size: 3.8rem; }
+  .result-title { font-size: 1.3rem; }
+  .result-stats { gap: 8px; }
+  .stat-value { font-size: 1.2rem; }
+  .btn-primary { padding: 14px 36px; font-size: 1rem; }
+}
+
+@media (max-width: 360px) {
+  .welcome-features { gap: 8px; }
+  .feature-chip { font-size: 10px; padding: 5px 10px; }
+  .result-stats { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div id="neural-bg"></div>
+
+<div id="app">
+  <!-- WELCOME -->
+  <div id="welcome-screen" class="screen active">
+    <div class="glass welcome-content">
+      <span class="welcome-icon">🧠</span>
+      <span class="welcome-badge">תוכנית יואב מחזור 4</span>
+      <h1 class="welcome-title">אתגר הטכנולוגיה והבינה המלאכותית</h1>
+      <p class="welcome-desc">
+        12 שאלות שיבדקו כמה את/ה באמת מבין/ה את עולם הטכנולוגיה וה-AI — לא צריך להיות מתכנת/ת, רק להבין את העולם סביבנו.
+        <br>הרמה עולה ככל שתצליח/י יותר. מוכנים?
+      </p>
+      <div class="name-input-wrap">
+        <label for="player-name">מה השם שלך?</label>
+        <input type="text" id="player-name" class="name-input" placeholder="הכנס/י את השם שלך..." autocomplete="off" maxlength="30">
+        <p id="name-error" class="name-error">נא להזין שם כדי להתחיל 😊</p>
+      </div>
+      <div class="welcome-features">
+        <span class="feature-chip">12 QUESTIONS</span>
+        <span class="feature-chip">ADAPTIVE DIFFICULTY</span>
+        <span class="feature-chip">0-100 SCORE</span>
+      </div>
+      <button class="btn-primary" data-action="start">בואו נתחיל!</button>
+    </div>
+  </div>
+
+  <!-- GAME -->
+  <div id="game-screen" class="screen">
+    <div class="glass">
+      <div class="game-header">
+        <div class="game-header-top">
+          <span id="difficulty-badge" class="difficulty-badge difficulty-1">קל</span>
+          <span class="question-counter">שאלה <span id="q-current">1</span> מתוך <span>12</span></span>
+        </div>
+        <div class="progress-track">
+          <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="game-body">
+        <div id="question-area">
+          <p id="question-text" class="question-text"></p>
+          <div id="options-list" class="options-list"></div>
+          <div id="explanation" class="explanation"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div id="result-screen" class="screen">
+    <div class="glass result-content">
+      <span id="result-emoji" class="result-emoji"></span>
+      <div class="result-score-wrap">
+        <span id="result-score" class="result-score">0</span>
+      </div>
+      <p class="result-score-label">מתוך 100 נקודות</p>
+      <h2 id="result-title" class="result-title"></h2>
+      <p id="result-desc" class="result-desc"></p>
+      <div class="result-stats">
+        <div class="stat-card">
+          <div id="stat-correct" class="stat-value">0</div>
+          <div class="stat-label">תשובות נכונות</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-difficulty" class="stat-value">-</div>
+          <div class="stat-label">רמה מקסימלית</div>
+        </div>
+        <div class="stat-card">
+          <div id="stat-streak" class="stat-value">0</div>
+          <div class="stat-label">רצף הכי ארוך</div>
+        </div>
+      </div>
+      <div class="result-actions">
+        <button class="btn-primary" data-action="restart">שחק שוב</button>
+        <button class="btn-secondary" data-action="share">📸 שתף תוצאה</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="feedback-flash" class="feedback-flash"></div>
+<div id="confetti-container" class="confetti-container"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════
+// QUESTION BANK
+// ═══════════════════════════════════════════
+
+const QUESTIONS = [
+  // ── LEVEL 1: Easy ──
+  {
+    id: 1, difficulty: 1,
+    question: 'מה המשמעות של ראשי התיבות <bdi>AI</bdi>?',
+    options: ['בינה מלאכותית', 'אינטרנט אוטומטי', 'אינטליגנציה אקטיבית', 'אחסון ידע'],
+    correctIndex: 0,
+    explanation: '<bdi>AI</bdi> = Artificial Intelligence — בינה מלאכותית.'
+  },
+  {
+    id: 2, difficulty: 1,
+    question: 'מי ייסד את חברת אפל?',
+    options: ['סטיב ג\'ובס', 'ביל גייטס', 'מארק צוקרברג', 'ג\'ף בזוס'],
+    correctIndex: 0,
+    explanation: 'סטיב ג\'ובס ייסד את אפל ב-1976 וחולל מהפכה במחשבים האישיים ובסמארטפונים.'
+  },
+  {
+    id: 3, difficulty: 1,
+    question: 'מהו הענן (<bdi>Cloud</bdi>) בעולם הטכנולוגיה?',
+    options: ['אחסון ועיבוד נתונים באינטרנט', 'רשת WiFi חזקה', 'סוג של מחשב נייד', 'אנטנת סלולר'],
+    correctIndex: 0,
+    explanation: 'הענן מאפשר לשמור קבצים באינטרנט — כמו Google Drive או iCloud.'
+  },
+  {
+    id: 4, difficulty: 1,
+    question: 'מה עושה <bdi>ChatGPT</bdi>?',
+    options: ['מנהל שיחות ויוצר טקסטים בעזרת AI', 'עורך תמונות אוטומטית', 'שולח הודעות בוואטסאפ', 'מנהל דואר אלקטרוני'],
+    correctIndex: 0,
+    explanation: '<bdi>ChatGPT</bdi> הוא כלי AI שיודע לשוחח, לכתוב ולעזור במגוון משימות.'
+  },
+  {
+    id: 5, difficulty: 1,
+    question: 'מהי רשת חברתית?',
+    options: ['פלטפורמה לשיתוף תוכן ותקשורת באינטרנט', 'רשת WiFi ציבורית', 'קבוצת מחשבים מחוברים', 'אתר חדשות'],
+    correctIndex: 0,
+    explanation: 'אינסטגרם, פייסבוק וטיקטוק הם דוגמאות לרשתות חברתיות.'
+  },
+  {
+    id: 6, difficulty: 1,
+    question: 'מה ההבדל בין <bdi>WiFi</bdi> לאינטרנט?',
+    options: ['WiFi זו הדרך להתחבר, אינטרנט זו הרשת', 'אין הבדל', 'WiFi מהיר יותר', 'אינטרנט עובד רק עם כבל'],
+    correctIndex: 0,
+    explanation: 'האינטרנט הוא הרשת העולמית, ו-WiFi זו רק דרך אלחוטית להתחבר אליה.'
+  },
+  {
+    id: 7, difficulty: 1,
+    question: 'מי הקים את פייסבוק (כיום <bdi>Meta</bdi>)?',
+    options: ['מארק צוקרברג', 'אילון מאסק', 'ג\'ף בזוס', 'סטיב ג\'ובס'],
+    correctIndex: 0,
+    explanation: 'צוקרברג הקים את פייסבוק ב-2004 כסטודנט בהרווארד. ב-2021 שינה את השם ל-Meta.'
+  },
+  {
+    id: 8, difficulty: 1,
+    question: 'מהו סטרימינג (<bdi>Streaming</bdi>)?',
+    options: ['צפייה/האזנה באינטרנט בלי הורדה', 'הורדת קבצים למחשב', 'שידור חי בטלוויזיה', 'שמירת קבצים בענן'],
+    correctIndex: 0,
+    explanation: 'נטפליקס וספוטיפיי עובדים על סטרימינג — תוכן ישירות מהאינטרנט.'
+  },
+  {
+    id: 9, difficulty: 1,
+    question: 'איזו חברה יצרה את מנוע החיפוש הפופולרי בעולם?',
+    options: ['גוגל', 'אפל', 'מיקרוסופט', 'אמזון'],
+    correctIndex: 0,
+    explanation: 'גוגל שולטת בשוק מנועי החיפוש עם למעלה מ-90% נתח שוק.'
+  },
+  {
+    id: 10, difficulty: 1,
+    question: 'מה זה אפליקציה (<bdi>App</bdi>)?',
+    options: ['תוכנה שמותקנת על הטלפון או המחשב', 'אתר אינטרנט בלבד', 'סוג של חומרה', 'חיבור לאינטרנט'],
+    correctIndex: 0,
+    explanation: 'אפליקציה (App) היא תוכנה כמו וואטסאפ, אינסטגרם או וייז שמותקנת על המכשיר.'
+  },
+
+  // ── LEVEL 2: Medium ──
+  {
+    id: 11, difficulty: 2,
+    question: 'מי פיתח את <bdi>ChatGPT</bdi>?',
+    options: ['OpenAI', 'Google', 'Meta', 'Microsoft'],
+    correctIndex: 0,
+    explanation: '<bdi>OpenAI</bdi> פיתחה את ChatGPT. מיקרוסופט היא המשקיעה הגדולה ביותר שלה.'
+  },
+  {
+    id: 12, difficulty: 2,
+    question: 'מה זה <bdi>Deepfake</bdi>?',
+    options: ['סרטון/תמונה מזויפים שנוצרו ע"י AI', 'חשבון מזויף ברשת חברתית', 'וירוס מחשב', 'הונאה בנקאית'],
+    correctIndex: 0,
+    explanation: 'Deepfake זה תוכן מזויף ע"י AI — כמו סרטון שבו מישהו "אומר" דברים שמעולם לא אמר.'
+  },
+  {
+    id: 13, difficulty: 2,
+    question: 'מה תפקיד האלגוריתם ברשתות חברתיות?',
+    options: ['מחליט איזה תוכן להציג לך', 'מסדר פוסטים לפי זמן', 'מפלטר תמונות', 'מונע ספאם'],
+    correctIndex: 0,
+    explanation: 'האלגוריתם לומד מה אתה אוהב ומציג תוכן שישאיר אותך על המסך.'
+  },
+  {
+    id: 14, difficulty: 2,
+    question: 'מהו פישינג (<bdi>Phishing</bdi>)?',
+    options: ['הודעה מזויפת שגונבת פרטים אישיים', 'סוג של וירוס', 'משחק מחשב', 'סריקת רשת'],
+    correctIndex: 0,
+    explanation: 'פישינג זה מייל/הודעה שנראה רשמי (כמו מהבנק) אבל מנסה לגנוב סיסמאות.'
+  },
+  {
+    id: 15, difficulty: 2,
+    question: 'באיזו שנה הושק האייפון הראשון?',
+    options: ['2007', '2005', '2010', '2003'],
+    correctIndex: 0,
+    explanation: 'סטיב ג\'ובס הציג את האייפון הראשון בינואר 2007.'
+  },
+  {
+    id: 16, difficulty: 2,
+    question: 'מה זה מטבע דיגיטלי כמו ביטקוין?',
+    options: ['כסף וירטואלי שלא מנוהל ע"י בנק', 'כרטיס אשראי באינטרנט', 'מטבע שאפשר להדפיס', 'כסף במשחקי מחשב'],
+    correctIndex: 0,
+    explanation: 'ביטקוין מבוסס על טכנולוגיה מתמטית — בלי בנק מרכזי שמנהל אותו.'
+  },
+  {
+    id: 41, difficulty: 2,
+    question: 'על בסיס הפורום הכלכלי העולמי 2025 — מהי הסכנה מספר 1 שנוצרת בעקבות עליית ה-AI?',
+    options: ['מידע כוזב ודיסאינפורמציה', 'התחממות גלובלית', 'מלחמה גרעינית', 'מיתון כלכלי'],
+    correctIndex: 0,
+    explanation: 'AI מאפשר ליצור תוכן מזויף בקנה מידה עצום — לכן הפורום הכלכלי העולמי 2025 מדרג מידע כוזב ודיסאינפורמציה כסיכון מספר 1.'
+  },
+  {
+    id: 17, difficulty: 2,
+    question: 'למה חשוב לעדכן את הטלפון?',
+    options: ['סוגר פרצות אבטחה ומשפר ביצועים', 'כדי שנקנה דגם חדש', 'רק כדי לשנות עיצוב', 'אין צורך אמיתי'],
+    correctIndex: 0,
+    explanation: 'עדכונים סוגרים פרצות שהאקרים מנצלים ומוסיפים שיפורים.'
+  },
+  {
+    id: 18, difficulty: 2,
+    question: 'מה עושים <bdi>Siri</bdi>, <bdi>Alexa</bdi> ו-<bdi>Google Assistant</bdi>?',
+    options: ['עוזרים קוליים שמבינים דיבור', 'רובוטים פיזיים', 'אפליקציות לעריכת תמונות', 'מערכות הפעלה'],
+    correctIndex: 0,
+    explanation: 'אלה עוזרים קוליים מבוססי AI — מדברים אליהם והם מבצעים משימות.'
+  },
+  {
+    id: 19, difficulty: 2,
+    question: 'מה זה <bdi>VPN</bdi>?',
+    options: ['שירות שמצפין ומסתיר את הגלישה', 'רשת WiFi מהירה', 'אנטי-וירוס', 'סוג של דפדפן'],
+    correctIndex: 0,
+    explanation: 'VPN יוצר "מנהרה" מוצפנת כך שאף אחד לא רואה מה אתה גולש.'
+  },
+  {
+    id: 20, difficulty: 2,
+    question: 'מה ההבדל בין גוגל לאינטרנט?',
+    options: ['גוגל מנוע חיפוש, אינטרנט הרשת עצמה', 'אין הבדל', 'גוגל הוא ספק אינטרנט', 'גוגל זה האינטרנט'],
+    correctIndex: 0,
+    explanation: 'האינטרנט זו רשת עצומה, וגוגל רק עוזר למצוא דברים בתוכה.'
+  },
+
+  // ── LEVEL 3: Hard ──
+  {
+    id: 21, difficulty: 3,
+    question: 'באיזו שנה הושק <bdi>ChatGPT</bdi> לציבור?',
+    options: ['2022', '2020', '2023', '2021'],
+    correctIndex: 0,
+    explanation: 'ChatGPT הושק בנובמבר 2022 והגיע ל-100 מיליון משתמשים תוך חודשיים.'
+  },
+  {
+    id: 22, difficulty: 3,
+    question: 'מהו <bdi>Prompt</bdi> בעולם ה-AI?',
+    options: ['ההנחיה שכותבים ל-AI', 'סיסמת כניסה', 'שם של מודל', 'סוג של תוכנה'],
+    correctIndex: 0,
+    explanation: 'Prompt = ההוראה שנותנים ל-AI. ניסוח טוב = תשובה טובה.'
+  },
+  {
+    id: 23, difficulty: 3,
+    question: 'מה הסכנה המרכזית ב-<bdi>Deepfake</bdi>?',
+    options: ['הפצת סרטונים מזויפים שנראים אמיתיים', 'האטת המחשב', 'גניבת סיסמאות', 'מחיקת קבצים'],
+    correctIndex: 0,
+    explanation: 'כל אחד יכול ליצור סרטון מזויף שנראה אמיתי — איום על אמון, דמוקרטיה ומוניטין.'
+  },
+  {
+    id: 24, difficulty: 3,
+    question: 'איך AI "לומד"?',
+    options: ['מזהה דפוסים מתוך מיליוני דוגמאות', 'קורא ספרים כמו אדם', 'מישהו מזין לו תשובות ידנית', 'מחובר למוח אנושי'],
+    correctIndex: 0,
+    explanation: 'AI מנתח מיליוני דוגמאות, מזהה דפוסים סטטיסטיים ומשתמש בהם ליצירת תוצאות.'
+  },
+  {
+    id: 25, difficulty: 3,
+    question: 'איזה כלי יוצר תמונות מטקסט בעזרת AI?',
+    options: ['Midjourney', 'Photoshop', 'Instagram', 'Google Maps'],
+    correctIndex: 0,
+    explanation: 'Midjourney ו-DALL-E יוצרים תמונות מתיאור טקסטואלי — כותבים "חתול על הירח" ומקבלים תמונה.'
+  },
+  {
+    id: 26, difficulty: 3,
+    question: 'למה AI נותן לפעמים תשובות שגויות בביטחון מלא?',
+    options: ['הוא חוזה מילים סטטיסטית, לא בודק עובדות', 'עדיין בגרסת בטא', 'באגים שצריך לתקן', 'עובד טוב רק באנגלית'],
+    correctIndex: 0,
+    explanation: 'זה נקרא "הזיה" — ה-AI מייצר את המילה הכי סבירה, בלי יכולת אמיתית לוודא עובדות.'
+  },
+  {
+    id: 27, difficulty: 3,
+    question: 'איזו חברה ישראלית נרכשה ע"י אינטל ב-15 מיליארד דולר?',
+    options: ['Mobileye', 'Waze', 'Wix', 'Check Point'],
+    correctIndex: 0,
+    explanation: 'Mobileye מירושלים פיתחה טכנולוגיית ראייה ממוחשבת לרכבים — נרכשה ב-2017.'
+  },
+  {
+    id: 28, difficulty: 3,
+    question: 'מה הכוונה ב"בועת פילטר" (<bdi>Filter Bubble</bdi>)?',
+    options: ['האלגוריתם מראה רק מה שמתאים לדעותיך', 'חסימת פרסומות', 'סינון ספאם', 'הגנה מפני וירוסים'],
+    correctIndex: 0,
+    explanation: 'כשהאלגוריתם מראה רק מה שאתה אוהב, אתה נחשף פחות לדעות אחרות — ונוצרת "בועה".'
+  },
+  {
+    id: 29, difficulty: 3,
+    question: 'למה חברות AI צריכות כל כך הרבה נתונים?',
+    options: ['יותר דוגמאות = דפוסים טובים יותר', 'נתונים מעלים את שווי החברה', 'הם מוכרים אותם', 'אי אפשר למחוק נתונים'],
+    correctIndex: 0,
+    explanation: 'ככל ש-AI רואה יותר דוגמאות, הוא מזהה דפוסים טובים יותר ונותן תשובות מדויקות יותר.'
+  },
+  {
+    id: 30, difficulty: 3,
+    question: 'מה זה <bdi>Open Source</bdi>?',
+    options: ['תוכנה שכל אחד יכול לראות ולשפר', 'תוכנה חינמית בלבד', 'אתר שפתוח 24/7', 'תוכנה ללא סיסמה'],
+    correctIndex: 0,
+    explanation: 'קוד פתוח מאפשר לכל אחד לשפר תוכנה — ויקיפדיה וחלק ממודלי AI בנויים על העיקרון הזה.'
+  },
+  {
+    id: 42, difficulty: 3,
+    question: 'על בסיס הפורום הכלכלי העולמי 2025 — כמה אחוז מהמעסיקים מתכננים להכשיר עובדים בנושא בינה מלאכותית?',
+    options: ['כ-80%', 'כ-50%', 'כ-30%', 'כ-95%'],
+    correctIndex: 0,
+    explanation: 'הפורום הכלכלי מראה ש-80% מהמעסיקים רואים ב-AI את העתיד ומשקיעים בהכשרת עובדים — מי שלא ילמד AI יישאר מאחור.'
+  },
+  {
+    id: 44, difficulty: 3,
+    question: 'על בסיס הפורום הכלכלי העולמי 2025 — מהו האתגר מספר 1 שמעסיקים מדווחים עליו בעידן ה-AI?',
+    options: ['פער מיומנויות בקרב העובדים', 'עלויות טכנולוגיה', 'מחסור במחשבים', 'רגולציה ממשלתית'],
+    correctIndex: 0,
+    explanation: '63% מהמעסיקים מציינים פער מיומנויות כאתגר מספר 1 — עובדים לא מוכנים לעולם החדש של AI וצריכים הכשרה מחדש.'
+  },
+
+  // ── LEVEL 4: Expert ──
+  {
+    id: 31, difficulty: 4,
+    question: 'תוך כמה זמן <bdi>ChatGPT</bdi> הגיע ל-100 מיליון משתמשים?',
+    options: ['חודשיים', 'שבועיים', 'חצי שנה', 'שנה'],
+    correctIndex: 0,
+    explanation: 'ChatGPT הגיע ל-100 מיליון משתמשים תוך חודשיים — TikTok לקח 9 חודשים, אינסטגרם שנתיים וחצי.'
+  },
+  {
+    id: 32, difficulty: 4,
+    question: 'מה שם המאמר המפורסם של גוגל מ-2017 שהוביל למהפכת ה-AI?',
+    options: ['Attention Is All You Need', 'The AI Revolution', 'Deep Learning Manifesto', 'Google Brain Paper'],
+    correctIndex: 0,
+    explanation: 'המאמר "Attention Is All You Need" הציג את ארכיטקטורת ה-Transformer — הבסיס של GPT, Gemini וכל מודלי השפה.'
+  },
+  {
+    id: 33, difficulty: 4,
+    question: 'מהי בעיית ה"הטיה" (<bdi>Bias</bdi>) ב-AI ולמה קשה לפתור אותה?',
+    options: ['הנתונים עצמם משקפים הטיות חברתיות', 'המתכנתים מכניסים הטיות בכוונה', 'AI לא מושפע מהטיות', 'הבעיה קיימת רק במודלים ישנים'],
+    correctIndex: 0,
+    explanation: 'הבעיה שורשית: AI לומד מנתונים היסטוריים שכבר מכילים אפליה — אי אפשר "לנקות" דעות מוטות ממיליארדי טקסטים.'
+  },
+  {
+    id: 34, difficulty: 4,
+    question: 'איזו חברה פיתחה את <bdi>Gemini</bdi> (לשעבר <bdi>Bard</bdi>)?',
+    options: ['Google DeepMind', 'OpenAI', 'Anthropic', 'Meta'],
+    correctIndex: 0,
+    explanation: 'Gemini פותח ע"י Google DeepMind — מיזוג של Google Brain ו-DeepMind, שני מעבדות ה-AI של גוגל.'
+  },
+  {
+    id: 35, difficulty: 4,
+    question: 'מהו <bdi>AGI</bdi> ומה המצב שלו היום?',
+    options: ['בינה כללית שתחשוב כמו אדם — עדיין לא קיימת', 'כבר הושגה ע"י OpenAI', 'שם מותג של גוגל', 'גרסה מתקדמת של ChatGPT'],
+    correctIndex: 0,
+    explanation: 'AGI = בינה מלאכותית כללית. כל ה-AI של היום "צר" — מצטיין בדבר אחד. AGI תבין הכל כמו אדם, וזה עדיין לא קיים.'
+  },
+  {
+    id: 36, difficulty: 4,
+    question: 'מה עשה <bdi>AlphaGo</bdi> של <bdi>DeepMind</bdi> שנחשב לרגע מכונן?',
+    options: ['ניצח אלוף עולם במשחק Go', 'כתב ספר שהפך לרב-מכר', 'ניצח רופאים באבחון מחלות', 'ניהל חברה בלי בני אדם'],
+    correctIndex: 0,
+    explanation: 'ב-2016 AlphaGo ניצח את לי סדול, אלוף העולם ב-Go — משחק שנחשב מורכב מדי למחשבים. זה היה רגע "שאחרי".'
+  },
+  {
+    id: 37, difficulty: 4,
+    question: 'מי עומד מאחורי <bdi>Claude</bdi>, המתחרה של <bdi>ChatGPT</bdi>?',
+    options: ['Anthropic', 'Google', 'Meta', 'Microsoft'],
+    correctIndex: 0,
+    explanation: 'Anthropic נוסדה ע"י דריו ודניאלה אמודיי, עובדים לשעבר של OpenAI, עם דגש על AI בטוח ואחראי.'
+  },
+  {
+    id: 38, difficulty: 4,
+    question: 'מה ההבדל העיקרי בין <bdi>AI</bdi> גנרטיבי ל-AI אנליטי?',
+    options: ['גנרטיבי יוצר תוכן חדש, אנליטי מנתח ומסווג קיים', 'אנליטי יותר חדש', 'גנרטיבי יותר מדויק', 'אין הבדל אמיתי'],
+    correctIndex: 0,
+    explanation: 'AI אנליטי עושה דברים כמו זיהוי פנים או חיזוי מחירים. גנרטיבי יוצר דברים חדשים — טקסט, תמונה, מוזיקה.'
+  },
+  {
+    id: 39, difficulty: 4,
+    question: 'כמה עלה בערך אימון <bdi>GPT-4</bdi> לפי הערכות?',
+    options: ['מעל 100 מיליון דולר', 'כ-10 מיליון דולר', 'כ-מיליארד דולר', 'פחות ממיליון דולר'],
+    correctIndex: 0,
+    explanation: 'ההערכות הן שאימון GPT-4 עלה מעל 100 מיליון דולר — חומרה, חשמל ומהנדסים. זה מסביר למה רק חברות ענק בתחום.'
+  },
+  {
+    id: 40, difficulty: 4,
+    question: 'מהו "חלון ההקשר" (<bdi>Context Window</bdi>) של מודל AI ולמה הוא חשוב?',
+    options: ['כמות המידע שהמודל "זוכר" בשיחה', 'גודל המסך', 'זמן התגובה', 'מספר השפות הנתמכות'],
+    correctIndex: 0,
+    explanation: 'חלון ההקשר קובע כמה טקסט המודל "רואה" בבת אחת. חלון קטן = שוכח מה אמרת קודם. חלון גדול = שיחה חכמה יותר.'
+  },
+  {
+    id: 45, difficulty: 4,
+    question: 'על בסיס הפורום הכלכלי העולמי 2025 — כמה משרות חדשות נטו ייווצרו בעולם עד 2030 בעקבות השפעת ה-AI והאוטומציה?',
+    options: ['78 מיליון', '170 מיליון', '92 מיליון', '35 מיליון'],
+    correctIndex: 0,
+    explanation: 'AI ואוטומציה ייצרו 170 מיליון משרות חדשות אבל יבטלו 92 מיליון — סה"כ 78 מיליון נטו. הטריק: 170M ו-92M הם מספרים מהדוח אבל רק 78M זה הנטו.'
+  },
+  {
+    id: 46, difficulty: 4,
+    question: 'על בסיס הפורום הכלכלי העולמי 2025 — כמה אחוז מהמעסיקים מתכננים לצמצם עובדים שתפקידם יוחלף ע"י AI?',
+    options: ['כ-40%', 'כ-70%', 'כ-15%', 'כ-90%'],
+    correctIndex: 0,
+    explanation: '40% מהמעסיקים מתכננים צמצום בתפקידים ש-AI יכול להחליף — אבל 70% מתכננים גם לגייס עובדים עם מיומנויות AI חדשות.'
+  },
+  {
+    id: 47, difficulty: 4,
+    question: 'על בסיס הפורום הכלכלי העולמי 2025 — כמה אחוז מהמשרות בעולם צפויות לעבור שינוי מבני עד 2030 בגלל AI ואוטומציה?',
+    options: ['22%', '50%', '10%', '75%'],
+    correctIndex: 0,
+    explanation: '22% מכלל המשרות בעולם יעברו שינוי מבני עד 2030 בגלל AI — כלומר כמעט כל חמישי מאיתנו יושפע ישירות.'
+  }
+];
+
+// Shuffle options for each question (so correct answer isn't always first)
+function shuffleQuestionOptions(q) {
+  const correctAnswer = q.options[q.correctIndex];
+  const indices = q.options.map((_, i) => i);
+  // Fisher-Yates
+  for (let i = indices.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [indices[i], indices[j]] = [indices[j], indices[i]];
+  }
+  const shuffled = indices.map(i => q.options[i]);
+  const newCorrectIndex = shuffled.indexOf(correctAnswer);
+  return { ...q, options: shuffled, correctIndex: newCorrectIndex };
+}
+
+// ═══════════════════════════════════════════
+// SCORE DESCRIPTIONS
+// ═══════════════════════════════════════════
+
+const SCORE_TIERS = [
+  { min: 0,  max: 10,  emoji: '🪨', title: 'אבן טכנולוגית',      desc: 'אתה עדיין חושב ש-WiFi זה סוג של סושי. אל תוותר!' },
+  { min: 11, max: 25,  emoji: '🐌', title: 'מתחיל דיגיטלי',      desc: 'לפחות אתה יודע להדליק מחשב... נכון?' },
+  { min: 26, max: 40,  emoji: '🔌', title: 'מתלמד טכנולוגי',     desc: 'אתה בדרך הנכונה! עוד קצת ותדע גם לכבות ולהדליק את הראוטר.' },
+  { min: 41, max: 55,  emoji: '💻', title: 'גולש מנוסה',          desc: 'לא רע! אתה יודע יותר מהממוצע, אבל ה-AI עדיין לא מודאג מהתחרות.' },
+  { min: 56, max: 70,  emoji: '🤖', title: 'חבר של רובוטים',      desc: 'מרשים! את/ה כבר יכול/ה לנהל שיחה מכובדת עם ChatGPT בלי להתבייש.' },
+  { min: 71, max: 85,  emoji: '🧠', title: 'סוכן AI בכיר',        desc: 'כמעט מוכן/ה להחליף את המפתחים. הם כבר רועדים.' },
+  { min: 86, max: 95,  emoji: '🦾', title: 'קיבורג טכנולוגי',     desc: 'אתה בטוח שאתה בן אדם? הרובוטים רוצים אותך בצוות שלהם!' },
+  { min: 96, max: 100, emoji: '👾', title: 'אלוהי הטכנולוגיה',    desc: 'אתה בעצם AI שמתחזה לבן אדם! הסוד שלך בטוח איתנו!' }
+];
+
+const DIFFICULTY_LABELS = { 1: 'קל', 2: 'בינוני', 3: 'קשה', 4: 'מומחה' };
+const DIFFICULTY_POINTS = { 1: 6, 2: 8, 3: 11, 4: 13 };
+const LETTERS = ['א', 'ב', 'ג', 'ד'];
+
+// ═══════════════════════════════════════════
+// GAME STATE
+// ═══════════════════════════════════════════
+
+let state = {
+  screen: 'welcome',
+  questionIndex: 0,
+  difficulty: 1,
+  score: 0,
+  maxPossible: 0,
+  answers: [],
+  usedIds: new Set(),
+  streak: 0,
+  maxStreak: 0,
+  maxDifficulty: 1,
+  currentQuestion: null,
+  answering: false
+};
+
+// ═══════════════════════════════════════════
+// DOM REFS
+// ═══════════════════════════════════════════
+
+const $ = id => document.getElementById(id);
+const screens = {
+  welcome: $('welcome-screen'),
+  playing: $('game-screen'),
+  result: $('result-screen')
+};
+
+// ═══════════════════════════════════════════
+// PARTICLES
+// ═══════════════════════════════════════════
+
+function createParticles() {
+  const bg = $('neural-bg');
+  const count = window.innerWidth < 600 ? 18 : 30;
+
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement('div');
+    const type = Math.random() < 0.15 ? 'large' : (Math.random() < 0.5 ? 'synapse' : 'violet');
+    p.className = `particle particle--${type}`;
+    p.style.left = Math.random() * 100 + '%';
+    p.style.setProperty('--dur', (10 + Math.random() * 18) + 's');
+    p.style.setProperty('--delay', (Math.random() * -20) + 's');
+    p.style.setProperty('--drift', (Math.random() * 100 - 50) + 'px');
+    bg.appendChild(p);
+  }
+}
+
+// ═══════════════════════════════════════════
+// SCREEN TRANSITIONS
+// ═══════════════════════════════════════════
+
+function showScreen(name) {
+  const current = document.querySelector('.screen.active');
+  if (current) {
+    current.classList.add('screen-exit');
+    setTimeout(() => {
+      current.classList.remove('active', 'screen-exit');
+      const next = screens[name];
+      next.classList.add('active');
+      state.screen = name;
+    }, 350);
+  } else {
+    screens[name].classList.add('active');
+    state.screen = name;
+  }
+}
+
+// ═══════════════════════════════════════════
+// QUESTION SELECTION
+// ═══════════════════════════════════════════
+
+function selectQuestion() {
+  let candidates = QUESTIONS.filter(q => q.difficulty === state.difficulty && !state.usedIds.has(q.id));
+
+  if (candidates.length === 0) {
+    // Try adjacent difficulties
+    for (let offset = 1; offset <= 3; offset++) {
+      candidates = QUESTIONS.filter(q =>
+        Math.abs(q.difficulty - state.difficulty) === offset && !state.usedIds.has(q.id)
+      );
+      if (candidates.length > 0) break;
+    }
+  }
+
+  if (candidates.length === 0) return null;
+
+  const picked = candidates[Math.floor(Math.random() * candidates.length)];
+  return shuffleQuestionOptions(picked);
+}
+
+// ═══════════════════════════════════════════
+// RENDER QUESTION
+// ═══════════════════════════════════════════
+
+function renderQuestion() {
+  const q = state.currentQuestion;
+
+  $('q-current').textContent = state.questionIndex + 1;
+  $('progress-fill').style.width = ((state.questionIndex) / 12 * 100) + '%';
+
+  // Difficulty badge
+  const badge = $('difficulty-badge');
+  badge.className = `difficulty-badge difficulty-${q.difficulty}`;
+  badge.textContent = DIFFICULTY_LABELS[q.difficulty];
+
+  // Question
+  $('question-text').innerHTML = q.question;
+
+  // Options
+  const list = $('options-list');
+  list.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.setAttribute('data-option', i);
+    btn.innerHTML = `<span class="option-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    list.appendChild(btn);
+  });
+
+  // Hide explanation
+  const exp = $('explanation');
+  exp.classList.remove('visible');
+  exp.innerHTML = '';
+
+  // Animate in
+  $('question-area').classList.remove('question-entering');
+  void $('question-area').offsetWidth; // reflow
+  $('question-area').classList.add('question-entering');
+}
+
+// ═══════════════════════════════════════════
+// HANDLE ANSWER
+// ═══════════════════════════════════════════
+
+function handleAnswer(selectedIndex) {
+  if (state.answering) return;
+  state.answering = true;
+
+  const q = state.currentQuestion;
+  const isCorrect = selectedIndex === q.correctIndex;
+  const buttons = document.querySelectorAll('.option-btn');
+
+  // Disable all buttons
+  buttons.forEach(btn => btn.disabled = true);
+
+  // Mark correct and wrong
+  buttons.forEach((btn, i) => {
+    if (i === q.correctIndex) {
+      btn.classList.add('correct');
+    } else if (i === selectedIndex && !isCorrect) {
+      btn.classList.add('wrong');
+    } else {
+      btn.classList.add('dimmed');
+    }
+  });
+
+  // Points
+  const points = DIFFICULTY_POINTS[q.difficulty];
+  state.maxPossible += points;
+
+  if (isCorrect) {
+    state.score += points;
+    state.streak++;
+    if (state.streak > state.maxStreak) state.maxStreak = state.streak;
+    state.difficulty = Math.min(state.difficulty + 1, 4);
+  } else {
+    state.streak = 0;
+    state.difficulty = Math.max(state.difficulty - 1, 1);
+    // Show explanation
+    const exp = $('explanation');
+    exp.innerHTML = q.explanation;
+    exp.classList.add('visible');
+  }
+
+  if (state.difficulty > state.maxDifficulty) state.maxDifficulty = state.difficulty;
+
+  state.answers.push({
+    questionId: q.id,
+    difficulty: q.difficulty,
+    correct: isCorrect,
+    selected: selectedIndex
+  });
+  state.usedIds.add(q.id);
+
+  // Feedback flash
+  showFeedbackFlash(isCorrect);
+
+  // Confetti on correct
+  if (isCorrect) spawnConfetti();
+
+  // Next question or results
+  setTimeout(() => {
+    state.questionIndex++;
+    state.answering = false;
+
+    if (state.questionIndex >= 12) {
+      showResults();
+    } else {
+      state.currentQuestion = selectQuestion();
+      renderQuestion();
+    }
+  }, isCorrect ? 1200 : 2000);
+}
+
+// ═══════════════════════════════════════════
+// GOOGLE SHEETS — SAVE RESULTS
+// ═══════════════════════════════════════════
+
+const SHEET_URL = 'https://script.google.com/macros/s/AKfycbzQ2swqNCR-4pRXY3ZjCP5GrE8HGXhh0ao9ymjyehr4FKZa0T2VjcvUndBWyTK2e9rtlQ/exec';
+
+function sendToSheet(finalScore, correctCount, tier) {
+  // Build detailed answers summary
+  const answersDetail = state.answers.map((a, i) => {
+    const q = QUESTIONS.find(qq => qq.id === a.questionId);
+    const status = a.correct ? '✅' : '❌';
+    return `${i + 1}. ${status} [רמה ${a.difficulty}] ${q ? q.question.replace(/<[^>]*>/g, '') : '?'}`;
+  }).join('\n');
+
+  const payload = {
+    timestamp: new Date().toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }),
+    name: state.playerName,
+    score: finalScore,
+    correct: correctCount,
+    total: 12,
+    maxDifficulty: DIFFICULTY_LABELS[state.maxDifficulty],
+    maxStreak: state.maxStreak,
+    tier: tier.title,
+    answers: answersDetail
+  };
+
+  // Fire-and-forget — don't block the UI
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).catch(() => { /* silent fail — game still works */ });
+}
+
+// ═══════════════════════════════════════════
+// FEEDBACK FLASH
+// ═══════════════════════════════════════════
+
+function showFeedbackFlash(correct) {
+  const flash = $('feedback-flash');
+  flash.className = 'feedback-flash';
+  flash.textContent = correct ? '!נכון ✓' : '✗ לא נכון';
+  flash.classList.add(correct ? 'correct-flash' : 'wrong-flash');
+
+  void flash.offsetWidth;
+  flash.classList.add('show');
+
+  setTimeout(() => flash.classList.remove('show'), 800);
+}
+
+// ═══════════════════════════════════════════
+// CONFETTI
+// ═══════════════════════════════════════════
+
+function spawnConfetti() {
+  const container = $('confetti-container');
+  const colors = ['#00e5ff', '#8b5cf6', '#22c55e', '#f59e0b', '#ef4444', '#ec4899'];
+
+  for (let i = 0; i < 24; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    const angle = (Math.random() * 360) * (Math.PI / 180);
+    const distance = 80 + Math.random() * 200;
+    piece.style.setProperty('--cx', Math.cos(angle) * distance + 'px');
+    piece.style.setProperty('--cy', Math.sin(angle) * distance - 100 + 'px');
+    piece.style.setProperty('--rot', Math.random() * 720 + 'deg');
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.width = (4 + Math.random() * 8) + 'px';
+    piece.style.height = (4 + Math.random() * 8) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    container.appendChild(piece);
+
+    setTimeout(() => piece.remove(), 1200);
+  }
+}
+
+// ═══════════════════════════════════════════
+// RESULTS
+// ═══════════════════════════════════════════
+
+function showResults() {
+  const finalScore = state.maxPossible > 0
+    ? Math.round((state.score / state.maxPossible) * 100)
+    : 0;
+
+  const tier = SCORE_TIERS.find(t => finalScore >= t.min && finalScore <= t.max) || SCORE_TIERS[0];
+  const correctCount = state.answers.filter(a => a.correct).length;
+
+  // Save results to Google Sheets
+  sendToSheet(finalScore, correctCount, tier);
+
+  showScreen('result');
+
+  setTimeout(() => {
+    $('result-emoji').textContent = tier.emoji;
+    $('result-title').textContent = state.playerName + ', ' + tier.title;
+    $('result-desc').textContent = tier.desc;
+    $('stat-correct').textContent = correctCount + '/12';
+    $('stat-difficulty').textContent = DIFFICULTY_LABELS[state.maxDifficulty];
+    $('stat-streak').textContent = state.maxStreak;
+
+    // Animate score counter
+    animateScore(finalScore);
+  }, 400);
+}
+
+function animateScore(target) {
+  const el = $('result-score');
+  const duration = 1500;
+  const start = performance.now();
+
+  function update(now) {
+    const elapsed = now - start;
+    const progress = Math.min(elapsed / duration, 1);
+    // Ease out cubic
+    const eased = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(eased * target);
+
+    if (progress < 1) {
+      requestAnimationFrame(update);
+    }
+  }
+
+  requestAnimationFrame(update);
+}
+
+// ═══════════════════════════════════════════
+// SHARE — Instagram-style image generation
+// ═══════════════════════════════════════════
+
+async function shareResult() {
+  const finalScore = state.maxPossible > 0
+    ? Math.round((state.score / state.maxPossible) * 100)
+    : 0;
+  const tier = SCORE_TIERS.find(t => finalScore >= t.min && finalScore <= t.max) || SCORE_TIERS[0];
+  const correctCount = state.answers.filter(a => a.correct).length;
+
+  const shareBtn = document.querySelector('[data-action="share"]');
+  shareBtn.disabled = true;
+  shareBtn.textContent = '⏳ מייצר תמונה...';
+
+  try {
+    const blob = await generateShareImage(finalScore, tier, correctCount);
+    const file = new File([blob], 'ai-challenge-result.png', { type: 'image/png' });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        files: [file],
+        title: 'אתגר הטכנולוגיה וה-AI',
+        text: `${state.playerName} השיג/ה ${finalScore} נקודות! ${tier.emoji}`
+      });
+    } else {
+      downloadShareImage(blob);
+    }
+  } catch (e) {
+    if (e.name !== 'AbortError') {
+      try {
+        const blob = await generateShareImage(finalScore, tier, correctCount);
+        downloadShareImage(blob);
+      } catch (_) {}
+    }
+  } finally {
+    shareBtn.disabled = false;
+    shareBtn.textContent = '📸 שתף תוצאה';
+  }
+}
+
+function generateShareImage(finalScore, tier, correctCount) {
+  return new Promise((resolve) => {
+    const W = 1080, H = 1080;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+    const cx = W / 2;
+
+    // ── Background ──
+    const bgGrad = ctx.createRadialGradient(cx, H / 2, 0, cx, H / 2, W * 0.75);
+    bgGrad.addColorStop(0, '#0f1029');
+    bgGrad.addColorStop(1, '#06060e');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, W, H);
+
+    // ── Accent glows ──
+    drawGlow(ctx, W * 0.12, H * 0.88, 400, 'rgba(139,92,246,0.13)');
+    drawGlow(ctx, W * 0.88, H * 0.12, 350, 'rgba(0,229,255,0.09)');
+    drawGlow(ctx, cx, H * 0.38, 300, 'rgba(0,229,255,0.04)');
+
+    // ── Grid lines ──
+    ctx.save();
+    ctx.strokeStyle = 'rgba(139,92,246,0.04)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < W; x += 60) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+    }
+    for (let y = 0; y < H; y += 60) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+    }
+    ctx.restore();
+
+    // ── Floating particles ──
+    for (let i = 0; i < 50; i++) {
+      const px = Math.random() * W, py = Math.random() * H;
+      const pr = 1 + Math.random() * 2.5;
+      ctx.save();
+      ctx.globalAlpha = 0.15 + Math.random() * 0.35;
+      ctx.fillStyle = Math.random() > 0.5 ? '#00e5ff' : '#8b5cf6';
+      ctx.beginPath();
+      ctx.arc(px, py, pr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // ── Glass card ──
+    const m = 60;
+    ctx.save();
+    drawRoundRect(ctx, m, m, W - m * 2, H - m * 2, 32);
+    ctx.fillStyle = 'rgba(15,16,41,0.82)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(139,92,246,0.18)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+
+    // Inner card glow
+    drawGlow(ctx, cx, 210, 220, 'rgba(0,229,255,0.04)');
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+
+    // ── Tier emoji ──
+    ctx.font = '88px serif';
+    ctx.fillText(tier.emoji, cx, 192);
+
+    // ── Subtitle ──
+    ctx.font = '700 28px Rubik, sans-serif';
+    ctx.fillStyle = '#6b7280';
+    ctx.fillText('אתגר הטכנולוגיה וה-AI', cx, 272);
+
+    // ── Gradient separator ──
+    const lineGrad = ctx.createLinearGradient(cx - 160, 0, cx + 160, 0);
+    lineGrad.addColorStop(0, 'rgba(0,229,255,0)');
+    lineGrad.addColorStop(0.3, 'rgba(0,229,255,0.45)');
+    lineGrad.addColorStop(0.7, 'rgba(139,92,246,0.45)');
+    lineGrad.addColorStop(1, 'rgba(139,92,246,0)');
+    ctx.strokeStyle = lineGrad;
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(cx - 170, 308);
+    ctx.lineTo(cx + 170, 308);
+    ctx.stroke();
+
+    // ── Big score number ──
+    ctx.save();
+    ctx.font = '800 180px "IBM Plex Mono", monospace';
+    const scoreGrad = ctx.createLinearGradient(cx - 130, 360, cx + 130, 510);
+    scoreGrad.addColorStop(0, '#00e5ff');
+    scoreGrad.addColorStop(1, '#8b5cf6');
+    ctx.fillStyle = scoreGrad;
+    ctx.shadowColor = '#00e5ff';
+    ctx.shadowBlur = 60;
+    ctx.fillText(finalScore.toString(), cx, 438);
+    ctx.shadowBlur = 0;
+    ctx.restore();
+
+    // ── Score label ──
+    ctx.font = '400 24px Rubik, sans-serif';
+    ctx.fillStyle = '#4b5563';
+    ctx.fillText('מתוך 100 נקודות', cx, 542);
+
+    // ── Player name ──
+    ctx.font = '800 44px Rubik, sans-serif';
+    ctx.fillStyle = '#e8eaed';
+    ctx.fillText(state.playerName, cx, 616);
+
+    // ── Tier title ──
+    ctx.font = '600 32px Rubik, sans-serif';
+    const tierGrad = ctx.createLinearGradient(cx - 120, 0, cx + 120, 0);
+    tierGrad.addColorStop(0, '#00e5ff');
+    tierGrad.addColorStop(1, '#8b5cf6');
+    ctx.fillStyle = tierGrad;
+    ctx.fillText(tier.title, cx, 668);
+
+    // ── Tier description ──
+    ctx.font = '400 22px Rubik, sans-serif';
+    ctx.fillStyle = '#9ca3af';
+    canvasWrapText(ctx, tier.desc, cx, 718, W - m * 2 - 140, 32);
+
+    // ── Stats boxes ──
+    const statsY = 800;
+    const boxW = 260, boxH = 100, boxGap = 24;
+    const statsStartX = (W - (boxW * 3 + boxGap * 2)) / 2;
+
+    const stats = [
+      { value: correctCount + '/12', label: 'תשובות נכונות' },
+      { value: DIFFICULTY_LABELS[state.maxDifficulty], label: 'רמה מקסימלית' },
+      { value: state.maxStreak.toString(), label: 'רצף הכי ארוך' }
+    ];
+
+    stats.forEach((stat, i) => {
+      const bx = statsStartX + i * (boxW + boxGap);
+      ctx.save();
+      drawRoundRect(ctx, bx, statsY, boxW, boxH, 14);
+      ctx.fillStyle = 'rgba(139,92,246,0.07)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(139,92,246,0.12)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.font = '700 34px "IBM Plex Mono", monospace';
+      ctx.fillStyle = '#00e5ff';
+      ctx.fillText(stat.value, bx + boxW / 2, statsY + 40);
+
+      ctx.font = '400 18px Rubik, sans-serif';
+      ctx.fillStyle = '#4b5563';
+      ctx.fillText(stat.label, bx + boxW / 2, statsY + 76);
+    });
+
+    // ── Bottom badge ──
+    ctx.font = '500 17px "IBM Plex Mono", monospace';
+    ctx.fillStyle = 'rgba(0,229,255,0.3)';
+    ctx.fillText('v2.0 // AI CHALLENGE', cx, H - 95);
+
+    canvas.toBlob(blob => resolve(blob), 'image/png');
+  });
+}
+
+function drawGlow(ctx, x, y, r, color) {
+  const grad = ctx.createRadialGradient(x, y, 0, x, y, r);
+  grad.addColorStop(0, color);
+  grad.addColorStop(1, 'transparent');
+  ctx.save();
+  ctx.fillStyle = grad;
+  ctx.fillRect(x - r, y - r, r * 2, r * 2);
+  ctx.restore();
+}
+
+function drawRoundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function canvasWrapText(ctx, text, x, y, maxW, lineH) {
+  const words = text.split(' ');
+  let line = '';
+  let cy = y;
+  for (let i = 0; i < words.length; i++) {
+    const test = line + words[i] + ' ';
+    if (ctx.measureText(test).width > maxW && i > 0) {
+      ctx.fillText(line.trim(), x, cy);
+      line = words[i] + ' ';
+      cy += lineH;
+    } else {
+      line = test;
+    }
+  }
+  ctx.fillText(line.trim(), x, cy);
+}
+
+function downloadShareImage(blob) {
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'ai-challenge-result.png';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  showToast('התמונה הורדה! 📸');
+}
+
+function showToast(msg) {
+  const toast = $('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ═══════════════════════════════════════════
+// GAME FLOW
+// ═══════════════════════════════════════════
+
+function startGame() {
+  const nameInput = $('player-name');
+  const nameError = $('name-error');
+  const playerName = nameInput.value.trim();
+
+  if (!playerName) {
+    nameError.classList.add('show');
+    nameInput.focus();
+    nameInput.addEventListener('input', () => nameError.classList.remove('show'), { once: true });
+    return;
+  }
+
+  state = {
+    screen: 'playing',
+    playerName: playerName,
+    questionIndex: 0,
+    difficulty: 1,
+    score: 0,
+    maxPossible: 0,
+    answers: [],
+    usedIds: new Set(),
+    streak: 0,
+    maxStreak: 0,
+    maxDifficulty: 1,
+    currentQuestion: null,
+    answering: false
+  };
+
+  state.currentQuestion = selectQuestion();
+  showScreen('playing');
+  setTimeout(renderQuestion, 400);
+}
+
+// ═══════════════════════════════════════════
+// EVENT DELEGATION
+// ═══════════════════════════════════════════
+
+document.addEventListener('click', e => {
+  const action = e.target.closest('[data-action]');
+  if (action) {
+    const act = action.dataset.action;
+    if (act === 'start' || act === 'restart') startGame();
+    if (act === 'share') shareResult();
+    return;
+  }
+
+  const option = e.target.closest('[data-option]');
+  if (option && state.screen === 'playing') {
+    handleAnswer(parseInt(option.dataset.option, 10));
+  }
+});
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+
+$('player-name').addEventListener('keydown', e => {
+  if (e.key === 'Enter') startGame();
+});
+
+createParticles();
+</script>
+</body>
+</html>
